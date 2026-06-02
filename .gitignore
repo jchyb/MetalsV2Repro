@@ -1,0 +1,10 @@
+# Bazel
+/bazel-*
+/.bazel/
+/.bazelbsp/
+user.bazelrc
+
+# Metals
+/.metals/
+/.vscode
+/.bsp

@@ -1,0 +1,13 @@
+load("@rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "other",
+    srcs = glob(["*.scala"]),
+    deps = [
+        "@maven//:minim_pub1",
+    ],
+    exports = [
+        "@maven//:minim_pub1",
+    ],
+    visibility = ["//visibility:public"],
+)

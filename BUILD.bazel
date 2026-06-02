@@ -1,0 +1,28 @@
+# Root BUILD file — targets live under src/
+
+load("@rules_jvm_external//private/rules:maven_publish.bzl", "maven_publish")
+load("@rules_jvm_external//private/rules:pom_file.bzl", "pom_file")
+
+pom_file(
+    name = "p1_pom",
+    target = "//src/main/scala/minim/published:pub1",
+)
+
+maven_publish(
+    name = "p1",
+    coordinates = "minim:pub1:0.0.1",
+    pom = ":p1_pom",
+    artifact = "//src/main/scala/minim/published:pub1",
+)
+
+pom_file(
+    name = "p2_pom",
+    target = "//src/main/scala/minim/published:pub2",
+)
+
+maven_publish(
+    name = "p2",
+    coordinates = "minim:pub2:0.0.1",
+    pom = ":p2_pom",
+    artifact = "//src/main/scala/minim/published:pub2",
+)

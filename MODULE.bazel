@@ -1,0 +1,36 @@
+module(
+    name = "example_tracer",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "rules_scala", version = "7.2.4")
+bazel_dep(name = "rules_jvm_external", version = "6.6")
+
+# Configure Scala 2.13 toolchain
+scala_config = use_extension(
+    "@rules_scala//scala/extensions:config.bzl",
+    "scala_config",
+)
+scala_config.settings(scala_version = "2.13.18")
+
+scala_deps = use_extension(
+    "@rules_scala//scala/extensions:deps.bzl",
+    "scala_deps",
+)
+scala_deps.scala()
+
+# Maven dependencies (Play 2.9 for Scala 2.13)
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+        "minim:pub1:0.0.1",
+        "minim:pub2:0.0.1",
+    ],
+    repositories = [
+        "file:///Users/jchyb/.m2/repository",
+        "https://repo1.maven.org/maven2",
+        "https://repo.typesafe.com/typesafe/releases",
+    ],
+    lock_file = "//:maven_install.json",
+)
+use_repo(maven, "maven")

@@ -1,0 +1,19 @@
+load("@rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "pub1",
+    srcs = ["pub.scala"],
+    deps = [],
+    exports = [],
+    tags = ["maven_coordinates=minim:pub1:0.0.1"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "pub2",
+    srcs = ["pub2.scala"],
+    deps = [],
+    exports = [],
+    tags = ["maven_coordinates=minim:pub2:0.0.1"],
+    visibility = ["//visibility:public"],
+)
