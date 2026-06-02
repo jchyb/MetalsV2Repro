@@ -2,7 +2,7 @@ load("@rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
     name = "tracer",
-    srcs = glob(["*.scala"]),
+    srcs = glob(["tracer/*.scala", "*.scala"]),
     deps = [
         "@maven//:minim_pub2",
     ],

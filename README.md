@@ -28,4 +28,4 @@ package minim
 
 import play.test.Order
 ```
-Tracer only depends on pub2, which defines _root_.play.test.Order
+`tracer` only depends on pub2, which defines _root_.play.test.Order and the file is able to compile fine. However, when we open `app`, we see that it is not able to find the implicit from `tracer`. This is because tracer fails to compile when used in the sourcepath setting - at this point, we also have pub1 on the classpath, which contains _root_.minim.play, which shadows the import from tracer, causing the issue.
